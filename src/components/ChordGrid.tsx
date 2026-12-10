@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type CSSProperties } from 'react'
 import type { ChordMeasure } from '../parser/types'
 import './ChordGrid.css'
 
 const MEASURES_PER_ROW = 4
-const BEATS_PER_MEASURE = 4
+const DEFAULT_BEATS_PER_MEASURE = 4
 
 // Normalise for storage: m7b5 → o/, maj7 → M7
 function normalizeChord(raw: string): string {
@@ -92,6 +92,7 @@ export interface ChordRowProps {
   measures: ChordMeasure[]
   rowIdx: number
   sectionIdx: number
+  beatsPerMeasure?: number
   onChordChange: (sectionIdx: number, rowIdx: number, colIdx: number, slotIdx: number, value: string) => void
   onAddMeasure: (sectionIdx: number, rowIdx: number) => void
   onDeleteMeasure: (sectionIdx: number, rowIdx: number, colIdx: number) => void
@@ -103,7 +104,7 @@ export interface ChordRowProps {
   onFocusedLast?: () => void
 }
 
-export function ChordRow({ measures, rowIdx, sectionIdx, onChordChange, onAddMeasure, onDeleteMeasure, onTabOut, shouldFocusFirst, onFocusedFirst, onShiftTabOut, shouldFocusLast, onFocusedLast }: ChordRowProps) {
+export function ChordRow({ measures, rowIdx, sectionIdx, beatsPerMeasure = DEFAULT_BEATS_PER_MEASURE, onChordChange, onAddMeasure, onDeleteMeasure, onTabOut, shouldFocusFirst, onFocusedFirst, onShiftTabOut, shouldFocusLast, onFocusedLast }: ChordRowProps) {
   const padded = [...measures]
   while (padded.length < MEASURES_PER_ROW) padded.push({ slots: [] })
 
@@ -116,14 +117,14 @@ export function ChordRow({ measures, rowIdx, sectionIdx, onChordChange, onAddMea
   useEffect(() => {
     if (shouldFocusLast) {
       const lastCol = measures.length - 1
-      setPendingFocus(`${lastCol}-${BEATS_PER_MEASURE - 1}`)
+      setPendingFocus(`${lastCol}-${beatsPerMeasure - 1}`)
       onFocusedLast?.()
     }
   }, [shouldFocusLast]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function tabNext(colIdx: number, beat: number) {
     const nextBeat = beat + 1
-    if (nextBeat < BEATS_PER_MEASURE) {
+    if (nextBeat < beatsPerMeasure) {
       setPendingFocus(`${colIdx}-${nextBeat}`)
     } else {
       let nextCol = colIdx + 1
@@ -140,13 +141,16 @@ export function ChordRow({ measures, rowIdx, sectionIdx, onChordChange, onAddMea
     } else {
       let prevCol = colIdx - 1
       while (prevCol >= 0 && measures[prevCol].slots.length === 0) prevCol--
-      if (prevCol >= 0) setPendingFocus(`${prevCol}-${BEATS_PER_MEASURE - 1}`)
+      if (prevCol >= 0) setPendingFocus(`${prevCol}-${beatsPerMeasure - 1}`)
       else onShiftTabOut?.()
     }
   }
 
   return (
-    <div className="chord-row">
+    <div
+      className="chord-row"
+      style={{ '--beats-per-measure': beatsPerMeasure } as CSSProperties}
+    >
       {padded.map((measure, colIdx) => {
         const isEmpty = measure.slots.length === 0
         // Only the slot immediately after the last real bar is "addable"
@@ -165,7 +169,7 @@ export function ChordRow({ measures, rowIdx, sectionIdx, onChordChange, onAddMea
                   className="delete-bar"
                   onClick={e => { e.stopPropagation(); onDeleteMeasure(sectionIdx, rowIdx, colIdx) }}
                 >×</button>
-                {Array.from({ length: BEATS_PER_MEASURE }).map((_, beat) => (
+                {Array.from({ length: beatsPerMeasure }).map((_, beat) => (
                   <ChordSlot
                     key={beat}
                     chord={measure.slots[beat] ?? '-'}
@@ -190,12 +194,13 @@ export function ChordRow({ measures, rowIdx, sectionIdx, onChordChange, onAddMea
 interface GridProps {
   rows: ChordMeasure[][]
   sectionIdx: number
+  beatsPerMeasure?: number
   onChordChange: (sectionIdx: number, rowIdx: number, colIdx: number, slotIdx: number, value: string) => void
   onAddMeasure: (sectionIdx: number, rowIdx: number) => void
   onDeleteMeasure: (sectionIdx: number, rowIdx: number, colIdx: number) => void
 }
 
-export function ChordGrid({ rows, sectionIdx, onChordChange, onAddMeasure, onDeleteMeasure }: GridProps) {
+export function ChordGrid({ rows, sectionIdx, beatsPerMeasure = DEFAULT_BEATS_PER_MEASURE, onChordChange, onAddMeasure, onDeleteMeasure }: GridProps) {
   return (
     <div className="chord-grid">
       {rows.map((row, rowIdx) => (
@@ -204,6 +209,7 @@ export function ChordGrid({ rows, sectionIdx, onChordChange, onAddMeasure, onDel
           measures={row}
           rowIdx={rowIdx}
           sectionIdx={sectionIdx}
+          beatsPerMeasure={beatsPerMeasure}
           onChordChange={onChordChange}
           onAddMeasure={onAddMeasure}
           onDeleteMeasure={onDeleteMeasure}

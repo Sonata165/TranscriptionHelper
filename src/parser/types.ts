@@ -36,3 +36,9 @@ export interface Song {
   meta: SongMeta
   sections: Section[]
 }
+
+export function getBeatsPerMeasure(time?: string): 3 | 4 {
+  const trimmed = time?.trim()
+  if (trimmed === '3' || trimmed?.startsWith('3/')) return 3
+  return 4
+}

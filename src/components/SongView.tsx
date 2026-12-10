@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import type { Song, RhythmSlot } from '../parser/types'
+import { getBeatsPerMeasure, type Song, type RhythmSlot } from '../parser/types'
 import { ChordRow } from './ChordGrid'
 import { RhythmRow } from './RhythmGrid'
 import './SongView.css'
@@ -388,6 +388,7 @@ export function SongView({
   onClearRhythm, onMoveSection, onMoveRow, onSectionTranspose, onSectionKeyChange, compactView: compactViewProp,
 }: Props) {
   const { meta, sections } = song
+  const beatsPerMeasure = getBeatsPerMeasure(meta.time)
   const [pendingFocusRow, setPendingFocusRow] = useState<{si: number, ri: number, last?: boolean} | null>(null)
   const [pendingMelodyFocus, setPendingMelodyFocus] = useState<{si: number, ri: number, last?: boolean} | null>(null)
   const [dragIdx, setDragIdx] = useState<number | null>(null)
@@ -515,6 +516,23 @@ export function SongView({
     <div className="song-view">
       <div className="switch-view-bar no-print">
         {plainView && <span className="view-hint">← → to scroll</span>}
+        {!plainView && (
+          <div className="beats-toggle" role="group" aria-label="Cells per bar">
+            <span className="beats-toggle-label">Cells/bar</span>
+            <button
+              type="button"
+              className={`beats-toggle-btn${beatsPerMeasure === 4 ? ' active' : ''}`}
+              onClick={() => beatsPerMeasure !== 4 && onMetaChange('time', '4/4')}
+              title="4 cells per bar (4/4)"
+            >4</button>
+            <button
+              type="button"
+              className={`beats-toggle-btn${beatsPerMeasure === 3 ? ' active' : ''}`}
+              onClick={() => beatsPerMeasure !== 3 && onMetaChange('time', '3/4')}
+              title="3 cells per bar (3/4)"
+            >3</button>
+          </div>
+        )}
         <button
           className="switch-view-btn"
           onClick={() => setPlainView(v => !v)}
@@ -640,6 +658,7 @@ export function SongView({
                     measures={rowMeasures}
                     rowIdx={rowIdx}
                     sectionIdx={sectionIdx}
+                    beatsPerMeasure={beatsPerMeasure}
                     onChordChange={onChordChange}
                     onAddMeasure={onAddMeasure}
                     onDeleteMeasure={onDeleteMeasure}

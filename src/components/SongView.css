@@ -36,6 +36,48 @@
   color: #333;
 }
 
+.beats-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #f5f5f5;
+  font-family: sans-serif;
+}
+
+.beats-toggle-label {
+  font-size: 0.72rem;
+  color: #666;
+  padding: 0 0.45rem;
+  border-right: 1px solid #ccc;
+  user-select: none;
+}
+
+.beats-toggle-btn {
+  font-size: 0.75rem;
+  padding: 0.22rem 0.5rem;
+  background: transparent;
+  border: none;
+  color: #555;
+  cursor: pointer;
+}
+
+.beats-toggle-btn + .beats-toggle-btn {
+  border-left: 1px solid #ccc;
+}
+
+.beats-toggle-btn:hover {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.beats-toggle-btn.active {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
 .plain-view {
   font-family: 'Courier New', monospace;
   font-size: 0.9rem;

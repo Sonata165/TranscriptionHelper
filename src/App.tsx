@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import type { Song, Section, RhythmSlot } from './parser/types'
+import { getBeatsPerMeasure, type Song, type Section, type RhythmSlot } from './parser/types'
 import { parseSong } from './parser/parse'
 import { serializeSong } from './parser/serialize'
 import { SongView } from './components/SongView'
@@ -56,6 +56,10 @@ export default function App() {
       const measure = next.sections[sectionIdx].chords[rowIdx][colIdx]
       while (measure.slots.length <= slotIdx) measure.slots.push('-')
       measure.slots[slotIdx] = value
+      const beats = getBeatsPerMeasure(next.meta.time)
+      while (measure.slots.length > beats && measure.slots[measure.slots.length - 1] === '-') {
+        measure.slots.pop()
+      }
       return next
     })
   }
