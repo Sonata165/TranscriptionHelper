@@ -42,3 +42,11 @@ export function getBeatsPerMeasure(time?: string): 3 | 4 {
   if (trimmed === '3' || trimmed?.startsWith('3/')) return 3
   return 4
 }
+
+export function formatMeasureTokens(slots: string[], maxBeats?: number): string[] {
+  const sliced = maxBeats !== undefined ? slots.slice(0, maxBeats) : [...slots]
+  while (sliced.length > 1 && sliced[sliced.length - 1] === '-') {
+    sliced.pop()
+  }
+  return sliced.length > 0 ? sliced : ['-']
+}

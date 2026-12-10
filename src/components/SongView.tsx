@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { getBeatsPerMeasure, type Song, type RhythmSlot } from '../parser/types'
+import { formatMeasureTokens, getBeatsPerMeasure, type Song, type RhythmSlot } from '../parser/types'
 import { ChordRow } from './ChordGrid'
 import { RhythmRow } from './RhythmGrid'
 import './SongView.css'
@@ -478,7 +478,7 @@ export function SongView({
         {section.notes && <span className="plain-section-notes">  {section.notes}</span>}
       </>)
       // Pad each measure column to the widest measure in the section so bar lines align
-      const cells = section.chords.map(row => row.map(m => (m.slots.length > 0 ? m.slots : ['-']).join(' ')))
+      const cells = section.chords.map(row => row.map(m => formatMeasureTokens(m.slots, beatsPerMeasure).join(' ')))
       const widths: number[] = []
       for (const row of cells) row.forEach((c, j) => { widths[j] = Math.max(widths[j] ?? 6, c.length) })
       for (let rowIdx = 0; rowIdx < section.chords.length; rowIdx++) {

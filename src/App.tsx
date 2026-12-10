@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { getBeatsPerMeasure, type Song, type Section, type RhythmSlot } from './parser/types'
+import { formatMeasureTokens, getBeatsPerMeasure, type Song, type Section, type RhythmSlot } from './parser/types'
 import { parseSong } from './parser/parse'
 import { serializeSong } from './parser/serialize'
 import { SongView } from './components/SongView'
@@ -56,8 +56,7 @@ export default function App() {
       const measure = next.sections[sectionIdx].chords[rowIdx][colIdx]
       while (measure.slots.length <= slotIdx) measure.slots.push('-')
       measure.slots[slotIdx] = value
-      const beats = getBeatsPerMeasure(next.meta.time)
-      while (measure.slots.length > beats && measure.slots[measure.slots.length - 1] === '-') {
+      while (measure.slots.length > 1 && measure.slots[measure.slots.length - 1] === '-') {
         measure.slots.pop()
       }
       return next
@@ -582,7 +581,8 @@ export default function App() {
   // Format a section's chord rows so bar lines line up across rows:
   // each measure column is padded to the widest measure in that column.
   function formatChordLines(section: Section): string[] {
-    const cells = section.chords.map(row => row.map(m => (m.slots.length > 0 ? m.slots : ['-']).join(' ')))
+    const beats = getBeatsPerMeasure(song.meta.time)
+    const cells = section.chords.map(row => row.map(m => formatMeasureTokens(m.slots, beats).join(' ')))
     const widths: number[] = []
     for (const row of cells) row.forEach((c, j) => { widths[j] = Math.max(widths[j] ?? 6, c.length) })
     return cells.map(row => '| ' + row.map((c, j) => c.padEnd(widths[j])).join(' | ') + ' |')

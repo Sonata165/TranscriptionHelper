@@ -1,7 +1,7 @@
-import type { Song, ChordMeasure, RhythmMeasure, RhythmSlot } from './types'
+import { formatMeasureTokens, type Song, type ChordMeasure, type RhythmMeasure, type RhythmSlot } from './types'
 
 function chordMeasureToStr(m: ChordMeasure): string {
-  const tokens = m.slots.length > 0 ? m.slots : ['-']
+  const tokens = formatMeasureTokens(m.slots)
   return tokens.join(' ').padEnd(6)
 }
 
