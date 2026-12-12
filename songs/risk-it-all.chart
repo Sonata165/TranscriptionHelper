@@ -6,7 +6,7 @@ tempo: 86
 [Intro]
 chord:
 | Em7    | A7sus4 - A7 | DM7    | B7sus4 B7 |
-| Em7    | A7sus4 - | A7     | -      |
+| Em7    | A7sus4 | A7     | -      |
 
 [A1]
 chord:
@@ -36,8 +36,8 @@ It's crazy, but it's true; There's nothing I won't do; I'd risk it all for you
 
 [B]
 chord:
-| Gm7    | C7 - - | Am7    | A#M7 - - |
-| D#M7   | A7 - - | DM7 - - | -      |
+| Gm7    | C7     | Am7    | A#M7   |
+| D#M7   | A7     | DM7    | -      |
 
 lyric:
 I would swim across the sea just to show you; Sacrifice my life just to hold you
@@ -52,8 +52,8 @@ chord:
 chord:
 | Em7    | Gm6    | F#m7   | B7sus4 - B7 |
 | Em7    | A7     | F#o/ - CM7 | B7     |
-| Em7    | A7 - - | -      | - - -  |
-| DM7    | - - -  | - - -  |
+| Em7    | A7     | -      | -      |
+| DM7    | -      | -      |
 
 lyric:
 Say you want the moon; Watch me learn to fly; Ain't no mountain you could point to; I wouldn't climb

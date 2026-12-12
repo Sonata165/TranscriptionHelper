@@ -481,6 +481,7 @@ export function SongView({
       const cells = section.chords.map(row => row.map(m => formatMeasureTokens(m.slots, beatsPerMeasure).join(' ')))
       const widths: number[] = []
       for (const row of cells) row.forEach((c, j) => { widths[j] = Math.max(widths[j] ?? 6, c.length) })
+      const sectionHasLyric = Boolean(section.lyric?.some(l => l.trim() !== ''))
       for (let rowIdx = 0; rowIdx < section.chords.length; rowIdx++) {
         const measures = cells[rowIdx].map((c, j) => c.padEnd(widths[j]))
         const chordParts: React.ReactNode[] = []
@@ -490,8 +491,9 @@ export function SongView({
           chordParts.push(<b key={i}>{m}</b>)
         })
         chordParts.push(' |')
-        const lyric = showLyric ? (section.lyric?.[rowIdx] || '') : ''
-        const melodyRow = showMelody ? section.melody?.[rowIdx] : undefined
+        const lyric = showLyric && sectionHasLyric ? (section.lyric?.[rowIdx] || '') : ''
+        const showSectionMelody = (showLyric && !sectionHasLyric) || (!showLyric && showMelody)
+        const melodyRow = showSectionMelody ? section.melody?.[rowIdx] : undefined
         const melodyStr = melodyRow?.filter(m => m).join(' ') ?? ''
         const sideText = lyric || melodyStr
         const sideClass = lyric ? 'plain-lyric-col' : 'plain-melody-col'
