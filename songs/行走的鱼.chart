@@ -6,13 +6,13 @@ tempo: 116
 
 [Intro]
 chord:
-| G      | Bm7    | Em7 - - | CM7    |
+| G      | Bm7    | Em7    | CM7    |
 
 [A1]
 chord:
-| G      | -      | Bm7 - - | -      |
+| G      | -      | Bm7    | -      |
 | Em7    | - - D  | CM7    | - - D  |
-| G      | - - -  | CM7    | - - -  |
+| G      | -      | CM7    | -      |
 | Em7    | -      | CM7    | - - D  |
 
 lyric:
@@ -69,8 +69,8 @@ rhythm:
 
 [A2]
 chord:
-| G      | -      | CM7 - - | -      |
-| Em7    | - -    | CM7    | - -    |
+| G      | -      | CM7    | -      |
+| Em7    | -      | CM7    | -      |
 
 lyric:
 想寫給你聽  寫我們心照不宣的怪癖
@@ -109,8 +109,8 @@ chord:
 
 [A3]
 chord:
-| G      | -      | Bm7 - - | -      |
-| Em7    | D -    | CM7    | - -    |
+| G      | -      | Bm7    | -      |
+| Em7    | D      | CM7    | -      |
 
 lyric:
 寫一首歌給你聽來緻敬你的陰影

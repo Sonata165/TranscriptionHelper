@@ -570,7 +570,11 @@ export function SongView({
             <EditableMeta label="Display Key" value={meta.key || ''} onChange={v => onMetaChange('key', v)} />
             <button className="transpose-btn" onClick={() => onTranspose(1)} title="Transpose up">+</button>
           </div>
-          <EditableMeta label="Capo" value={String(meta.capo || 0)} onChange={v => onMetaChange('capo', v)} />
+          <div className="song-meta-key-group">
+            <button className="transpose-btn" onClick={() => onMetaChange('capo', String(Math.max(0, (meta.capo || 0) - 1)))} disabled={(meta.capo || 0) <= 0} title="Capo down">−</button>
+            <EditableMeta label="Capo" value={String(meta.capo || 0)} onChange={v => onMetaChange('capo', v)} />
+            <button className="transpose-btn" onClick={() => onMetaChange('capo', String(Math.min(12, (meta.capo || 0) + 1)))} disabled={(meta.capo || 0) >= 12} title="Capo up">+</button>
+          </div>
           <EditableMeta label="Tempo" value={String(meta.tempo || '')} onChange={v => onMetaChange('tempo', v)} />
         </div>
       </header>

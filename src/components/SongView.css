@@ -176,6 +176,11 @@
   color: #444;
 }
 
+.transpose-btn:disabled {
+  color: #ccc;
+  cursor: default;
+}
+
 .song-meta-field {
   cursor: pointer;
   padding: 0.1rem 0.2rem;
