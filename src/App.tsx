@@ -198,23 +198,28 @@ export default function App() {
     return NOTES[note] + quality
   }
 
+  // Transpose display key, section keys, and all chords of `song` in place.
+  function applyTranspose(song: Song, delta: number) {
+    if (!song.meta.originalKey && song.meta.key) {
+      song.meta.originalKey = song.meta.key
+    }
+    const newKey = song.meta.key ? transposeKey(song.meta.key, delta) : ''
+    song.meta.key = newKey
+    for (const section of song.sections) {
+      if (section.key) section.key = transposeKey(section.key, delta)
+      const sectionKey = section.key || newKey
+      for (const row of section.chords) {
+        for (const measure of row) {
+          measure.slots = measure.slots.map(slot => transposeChord(slot, delta, sectionKey))
+        }
+      }
+    }
+  }
+
   function onTranspose(delta: number) {
     updateSong(prev => {
       const next = structuredClone(prev)
-      if (!next.meta.originalKey && next.meta.key) {
-        next.meta.originalKey = next.meta.key
-      }
-      const newKey = next.meta.key ? transposeKey(next.meta.key, delta) : ''
-      next.meta.key = newKey
-      for (const section of next.sections) {
-        if (section.key) section.key = transposeKey(section.key, delta)
-        const sectionKey = section.key || newKey
-        for (const row of section.chords) {
-          for (const measure of row) {
-            measure.slots = measure.slots.map(slot => transposeChord(slot, delta, sectionKey))
-          }
-        }
-      }
+      applyTranspose(next, delta)
       return next
     })
   }
@@ -781,7 +786,14 @@ export default function App() {
                 if (value && !next.meta.key) next.meta.key = value
               }
               else if (field === 'time') next.meta.time = value || undefined
-              else if (field === 'capo') next.meta.capo = value ? parseInt(value, 10) : undefined
+              else if (field === 'capo') {
+                const parsed = value ? parseInt(value, 10) : 0
+                const newCapo = Number.isNaN(parsed) ? (prev.meta.capo || 0) : Math.max(0, parsed)
+                const delta = newCapo - (prev.meta.capo || 0)
+                // Raising the capo lowers the chord shapes played (capo +1 == display key -1)
+                if (delta) applyTranspose(next, -delta)
+                next.meta.capo = newCapo || undefined
+              }
               else if (field === 'tempo') next.meta.tempo = value ? parseInt(value, 10) : undefined
               return next
             })}

@@ -6,7 +6,8 @@ tempo: 116
 
 [Intro]
 chord:
-| G      | Bm7    | Em7    | CM7    |
+| G      | -      | Bm7    | -      |
+| Em7    | -      | CM7    | -      |
 
 [A1]
 chord:
